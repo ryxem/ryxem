@@ -1,4 +1,4 @@
-name: Refresh contribution maze
+name: Refresh Redshift statistics and contribution maze
 
 on:
   schedule:
@@ -22,16 +22,20 @@ jobs:
         uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
         with:
           ref: main
-      - name: Draw both calendar views from the public profile
-        run: node .github/maze.cjs
-      - name: Commit changed calendar images
+      - name: Draw the calendar and charts from public GitHub data
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: node .github/stats.cjs
+      - name: Commit changed statistics and calendar images
+        shell: bash
         run: |
-          git add -- assets/maze.svg assets/still/maze.svg
+          files=(assets/{,still/}{stats,stats-mobile,languages,languages-mobile,history,history-mobile,maze}.svg)
+          git add -- "${files[@]}"
           if git diff --cached --quiet; then
-            echo "The published calendar is current."
+            echo "The public statistics are current."
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit -m "Refresh public contribution maze" -- assets/maze.svg assets/still/maze.svg
+          git commit -m "Refresh public GitHub statistics and contribution maze" -- "${files[@]}"
           git push origin HEAD:main

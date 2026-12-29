@@ -1,8 +1,7 @@
 'use strict';
-// Regenerate with `node .github/maze.cjs`, optionally supplying a saved calendar.
+// The profile renderer in stats.cjs places the maze on the shared wallpaper.
 // Only publicly accessible calendar data is used. No token or dependencies.
-const fs=require('node:fs'),paths=require('node:path'),assert=require('node:assert/strict');
-const assets=paths.resolve(__dirname,'..','assets');
+const fs=require('node:fs'),assert=require('node:assert/strict');
 const times=(n,f)=>Array.from({length:n},(_,i)=>f(i)).join('');
 const attr=(s,k)=>s.match(new RegExp(`\\b${k}="([^"]+)"`))?.[1];
 function calendar(html){
@@ -31,7 +30,7 @@ function draw({days,total},motion){
   assert(cols>=52&&cols<=54);
   const step=22,width=cols*step,W=width+48,x0=24,y0=92,bottom=y0+7*step,H=bottom+56;
   const fmt=(d,year)=>d.toLocaleString('en-US',{timeZone:'UTC',month:'short',...(year?{year:'numeric'}:{})});
-  const color=['#192430','#0a543e','#128657','#2cbf73','#7af99b'];
+  const color=['#23191e','#76181d','#bc1c23','#fb3525','#ff8c52'];
   const active=days.filter(d=>d.count>0).length,range=fmt(dates[0],true)+' – '+fmt(dates.at(-1),true);
   const title=`${total} contributions on ${active} active days · ${range}`;
   const cx=x=>x0+x*step+11,cy=y=>y0+y*step+11;
@@ -43,8 +42,8 @@ function draw({days,total},motion){
     if(d&&d.date.getUTCDate()===1&&x-last>=3&&x<=cols-3){
       labels+=`<text x="${x0+x*step+1}" y="79">${fmt(d.date)}</text>`;last=x;
     }
-    cells+=`<rect x="${cx(x)-9.7}" y="${cy(y)-9.7}" width="19.4" height="19.4" rx="4" fill="${d?color[lv]:'#101823'}"${lv?' stroke="#67eaa4" stroke-width=".85"':''}/>`;
-    if(lv)cells+=`<rect x="${cx(x)-9.6}" y="${cy(y)-9.6}" width="19.2" height="19.2" rx="4" fill="#80ffba" opacity=".14">${anim('opacity','0;.27;0',3+x%4)}</rect>`;
+    cells+=`<rect x="${cx(x)-9.7}" y="${cy(y)-9.7}" width="19.4" height="19.4" rx="4" fill="${d?color[lv]:'#1b1418'}"${lv?' stroke="#ff8a60" stroke-width=".85"':''}/>`;
+    if(lv)cells+=`<rect x="${cx(x)-9.6}" y="${cy(y)-9.6}" width="19.2" height="19.2" rx="4" fill="#ff693c" opacity=".14">${anim('opacity','0;.27;0',3+x%4)}</rect>`;
   }
   // Walk integer grid centers. Do not draw any wall on an edge used by the route.
   const path=[[1,3],[1,1],[6,1],[6,4],[9,4],[9,1],[16,1],[16,3],[19,3],[19,1],[23,1],[23,5],[28,5],[28,2],[32,2],[32,0],[36,0],[36,3],[41,3],[41,1],[46,1],[46,4],[49,4],[49,2],[cols-1,2],[cols-1,5],[47,5],[47,6],[42,6],[42,5],[38,5],[38,6],[33,6],[33,4],[30,4],[30,6],[22,6],[22,5],[17,5],[17,6],[12,6],[12,3],[11,3],[11,5],[4,5],[4,6],[1,6]];
@@ -111,7 +110,7 @@ const phase=i=>`begin="-${(dur*(1-i/n)).toFixed(4)}s"`;
     const phases=[0],shades=[color];
     for(const p of powers){
       phases.push(p/n,p/n+.012,p/n+.062,p/n+.079);
-      shades.push(color,'#5869ff','#5869ff',color);
+      shades.push(color,'#af1725','#af1725',color);
     }
     phases.push(1);shades.push(color);
     return sprite(track,`<g>${motion?`<animateTransform attributeName="transform" type="translate" values="0 -.7;0 .75;0 -.7" dur="${speed}s" ${repeat}/>`:''}
@@ -119,7 +118,7 @@ const phase=i=>`begin="-${(dur*(1-i/n)).toFixed(4)}s"`;
       <g fill="#fff"><ellipse cx="-4.2" cy="-1.4" rx="3.8" ry="5"/><ellipse cx="4.2" cy="-1.4" rx="3.8" ry="5"/></g>
       <g fill="#111936">${eyes}<circle cx="-4.2" cy="-1.4" r="2.2"/><circle cx="4.2" cy="-1.4" r="2.2"/></g></g>`);
   }
-  const cast=ghost(-8,'#ff3b45',.64)+ghost(27,'#f49ad7',.75)+ghost(53,'#2ce4ed',.69)+ghost(-46,'#ff922f',.8)+hero;
+  const cast=ghost(-8,'#ff3b45',.64)+ghost(27,'#ff7381',.75)+ghost(53,'#ffd8b4',.69)+ghost(-46,'#ff822f',.8)+hero;
   const score=times(4,j=>{
     const place=10**(3-j),numbers=Array.from({length:n},(_,i)=>Math.floor(i*10/place)%10);
     const [vals,t]=changes(numbers,d=>d);
@@ -129,18 +128,18 @@ const phase=i=>`begin="-${(dur*(1-i/n)).toFixed(4)}s"`;
   const heart='<path fill="#ff4436" d="M0 3H3V0H9V3H12V0H18V3H21V12H18V15H15V18H12V21H9V18H6V15H3V12H0Z"/><path d="M3 3H8V6H3Z" fill="#ffd5b5"/>';
   const hud=motion?`<g font-size="23" font-weight="bold" fill="#ffe8be"><text x="${W-180}" y="38" fill="#e59b7b" font-size="19">SCORE</text>${score}</g>`:`<text x="${W-26}" y="38" text-anchor="end" fill="#cfdee6" font-size="19">CALENDAR</text>`;
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img">
-<title>${title}</title><desc>Activity shown on ryxem’s public GitHub calendar. Each green square is a day with contributions. The arcade score counts pellets.</desc>
+<title>${title}</title><desc>Activity shown on ryxem’s public GitHub calendar. Each red square is a day with contributions. The arcade score counts pellets.</desc>
 <defs><radialGradient id="glow"><stop stop-color="#ffb531" stop-opacity=".86"/><stop offset="1" stop-color="#ff7200" stop-opacity="0"/></radialGradient><clipPath id="reel"><rect x="-1" y="-22" width="17" height="28"/></clipPath></defs>
 <style>text{font-family:Consolas,'Liberation Mono',monospace}</style>
-<rect x="1" y="1" width="${W-2}" height="${H-2}" rx="15" fill="#090f19" stroke="#353441" stroke-width="2"/>
-<g fill="#ffe7ca" font-size="23" font-weight="bold"><text x="24" y="39">${total} contribution${total===1?'':'s'}</text><text x="${W/2}" y="37" font-size="18" text-anchor="middle" fill="#b5c5d5">${range}</text></g>
+<rect x="1" y="1" width="${W-2}" height="${H-2}" rx="15" fill="#0c090d" stroke="#652121" stroke-width="2"/>
+<g fill="#ffe7ca" font-size="23" font-weight="bold"><text x="24" y="39">${total} contribution${total===1?'':'s'}</text><text x="${W/2}" y="37" font-size="18" text-anchor="middle" fill="#e9bbae">${range}</text></g>
 ${times(3,i=>`<g transform="translate(${W-281+29*i} 19)">${heart}${anim('opacity','.76;1;.76',2.6,`begin="-${i*.28}s"`)}</g>`)}${hud}
-<path d="M24 54H${W-24}" stroke="#2f3341"/><g fill="#cccfdb" font-size="16">${labels}</g>
+<path d="M24 54H${W-24}" stroke="#542426"/><g fill="#efcaba" font-size="16">${labels}</g>
 ${cells}
-<path d="${walls}" fill="none" stroke="#4b7388" opacity=".36" stroke-linecap="round" stroke-width="4.5"/>
-<path d="${walls}" fill="none" stroke="#dbe7ee" stroke-linecap="round" stroke-width="1.65"/>
+<path d="${walls}" fill="none" stroke="#b92d28" opacity=".36" stroke-linecap="round" stroke-width="4.5"/>
+<path d="${walls}" fill="none" stroke="#e9a8a2" stroke-linecap="round" stroke-width="1.65"/>
 ${motion?dots+cast:''}
-<g font-size="18" fill="#d2d9e1"><text x="24" y="${H-20}">${active} active ${active===1?'day':'days'}</text>
+<g font-size="18" fill="#ffe3d1"><text x="24" y="${H-20}">${active} active ${active===1?'day':'days'}</text>
 ${motion?`<circle cx="226" cy="${H-26}" r="4" fill="#ffdaa8"/><text x="242" y="${H-20}" fill="#e2c9a6">10 points</text>`:''}
 <text x="${W-235}" y="${H-20}">Less</text>${times(5,i=>`<rect x="${W-179+i*21}" y="${H-35}" width="17" height="17" rx="3" fill="${color[i]}"/>`)}<text x="${W-66}" y="${H-20}">More</text></g></svg>\n`;
 }
@@ -154,13 +153,4 @@ async function loadPage(){
  if(!response.ok)throw new Error(`Calendar HTTP ${response.status}`);
  return response.text();
 }
-async function main(){
- const data=calendar(await loadPage());
- const frames=[draw(data,true),draw(data,false)];
- for(const svg of frames)assert(!/NaN|undefined|<script|<foreignObject/.test(svg));
- fs.writeFileSync(paths.join(assets,'maze.svg'),frames[0]);
- fs.writeFileSync(paths.join(assets,'still','maze.svg'),frames[1]);
- console.log(`Calendar through ${data.days.at(-1).day}, ${data.total} contributions.`);
-}
-if(require.main===module)main().catch(e=>{console.error(e.message);process.exitCode=1});
-module.exports={draw,calendar};
+module.exports={draw,calendar,loadPage};
