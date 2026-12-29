@@ -21,8 +21,24 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/ryxem?tab=repositories"><img src="assets/projects.jpg" width="49%" alt="Browse my repositories"></a>
-  <a href="https://github.com/ryxem?tab=stars"><img src="assets/stars.jpg" width="49%" alt="Explore my starred repositories"></a>
+  <a href="https://github.com/ryxem?tab=repositories"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/projects.jpg"><img src="assets/projects.svg" width="49%" alt="Browse my repositories"></picture></a>
+  <a href="https://github.com/ryxem?tab=stars"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/stars.jpg"><img src="assets/stars.svg" width="49%" alt="Explore my starred repositories"></picture></a>
+</p>
+
+<p align="center">
+  <picture>
+    <source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="assets/still/activity-dark.svg">
+    <source media="(prefers-reduced-motion: reduce)" srcset="assets/still/activity-light.svg">
+    <source media="(prefers-color-scheme: dark)" srcset="assets/activity-dark.svg">
+    <img src="assets/activity-light.svg" width="100%" alt="My activity">
+  </picture>
+</p>
+
+<p align="center">
+  <picture>
+    <source media="(prefers-reduced-motion: reduce)" srcset="assets/still/maze.svg">
+    <img src="assets/maze.svg" width="100%" alt="My public GitHub contributions over the past year. Green squares mark active days. A yellow runner collects dots in the maze.">
+  </picture>
 </p>
 
 <p align="center">
@@ -89,18 +105,6 @@ A Windows app our team built so barangay staff can check what’s available, who
     <img src="assets/night-train.svg" width="100%" alt="A commuter train crosses a city of lit windows under a red moon.">
   </picture>
 </p>
-
-The city on this page has its own night shift. The rooftops blink, maple leaves catch the wind, and the last train keeps running long after midnight.
-
-<details>
-  <summary><strong>How the animation works</strong></summary>
-
-  <p>The train runs on a loop behind the power lines. The carriages move together while the clouds drift at a different speed. In the opening scene, each maple leaf follows its own path.</p>
-  <p>The motion lives inside SVG files, so the page needs no scripts or external animation service. The README also includes still images for readers who prefer reduced motion.</p>
-  <p>Illustrations made with OpenAI ImageGen. Technology marks from <a href="https://simpleicons.org/">Simple Icons</a>.</p>
-</details>
-
-<br>
 
 <p align="center">
   <picture>

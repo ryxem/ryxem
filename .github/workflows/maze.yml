@@ -1,0 +1,37 @@
+name: Refresh contribution maze
+
+on:
+  schedule:
+    - cron: "17 2 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: public-calendar
+  cancel-in-progress: false
+
+jobs:
+  update:
+    if: github.repository == 'ryxem/ryxem' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Check out the profile
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          ref: main
+      - name: Draw both calendar views from the public profile
+        run: node .github/maze.cjs
+      - name: Commit changed calendar images
+        run: |
+          git add -- assets/maze.svg assets/still/maze.svg
+          if git diff --cached --quiet; then
+            echo "The published calendar is current."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Refresh public contribution maze" -- assets/maze.svg assets/still/maze.svg
+          git push origin HEAD:main
